@@ -198,7 +198,7 @@ if selected_band in ["All", "Night"] and selected_group == "All":
 # 7. KPI CALCULATIONS
 # ============================================================
 
-total_orders = len(filtered)
+total_orders = int(filtered["orders"].sum())
 
 gross_gmv = filtered["gross_gmv"].sum()
 
