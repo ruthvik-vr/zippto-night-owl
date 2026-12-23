@@ -733,6 +733,96 @@ else:
 st.divider()
 
 
+# 14.5 NIGHT EXPERIMENT IMPACT
+
+st.markdown("---")
+st.header("Night Experiment Impact")
+
+st.caption(
+    "Full-period experiment results from 42,000 randomly assigned users. "
+    "These metrics are independent of the dashboard filters. "
+    "Contribution excludes shared night-store fixed costs."
+)
+
+# Experiment results
+experiment_impact = pd.DataFrame({
+    "Metric": [
+        "Assigned users",
+        "Night orders",
+        "Night orders per assigned user",
+        "Night customer conversion",
+        "Variable contribution per assigned user"
+    ],
+    "Control": [
+        "20,902",
+        "13,589",
+        "0.65013",
+        "21.18%",
+        "₹40.30"
+    ],
+    "Free delivery": [
+        "21,098",
+        "15,754",
+        "0.74671",
+        "21.53%",
+        "₹27.82"
+    ]
+})
+
+st.subheader("Control vs Free Delivery")
+st.dataframe(
+    experiment_impact,
+    use_container_width=True,
+    hide_index=True
+)
+
+# Night order lift
+col1, col2, col3 = st.columns(3)
+
+col1.metric(
+    "Night orders/user lift",
+    "+14.85%"
+)
+
+col2.metric(
+    "95% Confidence Interval",
+    "+10.04% to +19.80%"
+)
+
+col3.metric(
+    "Statistical p-value",
+    "1.66 × 10⁻¹⁰"
+)
+
+st.markdown("### Contribution impact")
+
+col4, col5 = st.columns(2)
+
+col4.metric(
+    "Contribution/user — Control",
+    "₹40.30"
+)
+
+col5.metric(
+    "Contribution/user — Free delivery",
+    "₹27.82",
+    delta="-₹12.48",
+    delta_color="inverse"
+)
+
+st.info(
+    "Business interpretation: Free delivery increased night orders "
+    "per assigned user by 14.85%, but reduced variable contribution "
+    "per assigned user by ₹12.48. Higher order frequency did not "
+    "translate into better contribution economics."
+)
+
+st.caption(
+    "The weekly treatment lift declined from 36.57% in Week 1 "
+    "to approximately 0% in Week 8. This suggests a fading "
+    "novelty-effect pattern, but does not independently prove causation."
+)
+
 # ============================================================
 # 15. FILTERED DATA DRILL-DOWN
 # ============================================================
